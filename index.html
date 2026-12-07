@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web MIDI Monitor — browser-based MIDI inspector</title>
+<meta name="description" content="Monitor MIDI devices right in your browser: live notes, control changes, pitch bend, a playable keyboard, and JSON/CSV log export. No install, no hardware required.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎹 Web MIDI Monitor</h1>
+  <p class="sub">Inspect MIDI devices in your browser — live notes, CCs, pitch bend, and a playable keyboard. No install, no account, nothing leaves your machine.</p>
+  <p id="status" class="status">Click “Connect MIDI” to grant access, or start the simulator to try it without hardware.</p>
+  <div class="controls">
+    <button id="connectBtn" class="primary">Connect MIDI</button>
+    <button id="simBtn">▶ Start simulator (no hardware)</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Devices</h2>
+    <div class="row">
+      <label>Input <select id="inputSelect"><option value="">— connect first —</option></select></label>
+      <label>Output <select id="outputSelect"><option value="">— connect first —</option></select></label>
+    </div>
+    <p class="hint">Web MIDI needs Chrome, Edge, or Opera (desktop). Firefox and Safari do not expose the API yet.</p>
+  </section>
+
+  <section class="card">
+    <h2>Keyboard <span class="hint-inline">— click / touch to play notes to the selected output</span></h2>
+    <div id="keyboard" class="keyboard" aria-label="Piano keyboard, C3 to B5"></div>
+  </section>
+
+  <section class="card">
+    <h2>Send a test message</h2>
+    <div class="row">
+      <label>Note <input id="sendNote" value="C4" size="5" spellcheck="false"></label>
+      <label>Velocity <input id="sendVel" type="number" value="100" min="1" max="127"></label>
+      <button id="sendBtn">Send note</button>
+    </div>
+    <div class="row">
+      <label>CC <input id="sendCc" type="number" value="1" min="0" max="127"></label>
+      <label>Value <input id="sendCcVal" type="number" value="64" min="0" max="127"></label>
+      <button id="sendCcBtn">Send CC</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Event log</h2>
+    <div class="row">
+      <label>Type
+        <select id="filterType">
+          <option value="all">All types</option>
+          <option>Note On</option><option>Note Off</option>
+          <option>Control Change</option><option>Pitch Bend</option>
+          <option>Program Change</option><option>Poly Aftertouch</option>
+          <option>Channel Aftertouch</option><option>SysEx</option>
+        </select>
+      </label>
+      <label>Channel
+        <select id="filterChannel">
+          <option value="all">All channels</option>
+          <option value="0">1</option><option value="1">2</option><option value="2">3</option>
+          <option value="3">4</option><option value="4">5</option><option value="5">6</option>
+          <option value="6">7</option><option value="7">8</option><option value="8">9</option>
+          <option value="9">10</option><option value="10">11</option><option value="11">12</option>
+          <option value="12">13</option><option value="13">14</option><option value="14">15</option>
+          <option value="15">16</option>
+        </select>
+      </label>
+      <button id="clearBtn">Clear</button>
+      <button id="exportJsonBtn">Export JSON</button>
+      <button id="exportCsvBtn">Export CSV</button>
+    </div>
+    <p id="stats" class="hint">No events yet.</p>
+    <div id="log" class="log" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>All MIDI data stays in your browser. Built with the Web MIDI API — <a href="https://github.com/shunichi19990314-oss/web-midi-monitor">source on GitHub</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
